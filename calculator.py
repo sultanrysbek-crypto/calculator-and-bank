@@ -15,8 +15,12 @@ def divide(a, b):
 again = "yes"
 
 while again == "yes":
-  a = int(input("Add First Number:"))
-  b = int(input("Add Second Number:"))
+  try:
+    a = int(input("Add First Number:"))
+    b = int(input("Add Second Number:"))
+  except ValueError:
+    print("Please enter a valid number.")
+    continue
   operation = input("Operations(+, -, *, /):")
   if operation == "+":
     result = add(a, b)

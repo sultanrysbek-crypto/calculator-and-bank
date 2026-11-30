@@ -1,6 +1,14 @@
 balance = 1000
 history = []
 
+def get_number(prompt):
+  while True:
+    try:
+      return int(input(prompt))
+    except ValueError:
+      print("Please enter a valid number.")
+
+
 def deposit(balance, amount):
   return balance + amount
 
@@ -32,14 +40,18 @@ while running:
   if menu == "1":
     print(balance)
   elif menu == "2":
-    amount = int(input("How Much?:"))
+    amount = get_number("How Much?:")
     balance = deposit(balance, amount)
+    print(balance)
     history.append(f"Deposit, {amount}")
   elif menu == "3":
-    amount = int(input("How Much?:"))
-  if amount <= balance:
-    balance = withdraw(balance, amount)
-    history.append(f"Withdraw, {amount}")
+    amount = get_number("How Much?:")
+    if amount <= balance:
+     balance = withdraw(balance, amount)
+     print(balance)
+     history.append(f"Withdraw, {amount}")
+    else:
+     print("Not Enough.")
   elif menu == "4":
     show_history(history)
   elif menu == "5":
